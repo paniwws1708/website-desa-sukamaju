@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-800 antialiased;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-desa-green px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-desa-green-dark focus:outline-none focus:ring-2 focus:ring-desa-green focus:ring-offset-2;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-desa-blue px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-desa-blue-dark focus:outline-none focus:ring-2 focus:ring-desa-blue focus:ring-offset-2;
+    }
+
+    .btn-accent {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-desa-amber px-5 py-3 text-sm font-bold text-desa-green-dark shadow-sm transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-desa-amber focus:ring-offset-2;
+    }
+
+    .card-surface {
+        @apply overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm transition duration-200 hover:shadow-md;
+    }
+
+    .section-badge {
+        @apply inline-flex items-center gap-1.5 rounded-full bg-desa-green-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-desa-green-dark;
+    }
+}
