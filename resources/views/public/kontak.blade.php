@@ -9,7 +9,7 @@
         subtitle="Saluran informasi resmi, layanan surat-menyurat, serta pengaduan dan aspirasi warga."
     />
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" style="margin-top: -44px; padding-top: 0;">
         <div class="grid gap-8 lg:grid-cols-12">
             {{-- Kartu Kontak Langsung --}}
             <div class="lg:col-span-5 space-y-5">
@@ -115,7 +115,7 @@
                             required
                             minlength="3"
                             maxlength="100"
-                            placeholder="Contoh: Informasi surat keterangan / Pendaftaran UMKM"
+                            placeholder="{{ config('desa.fitur_umkm', false) ? 'Contoh: Informasi surat keterangan / Pendaftaran UMKM' : 'Contoh: Informasi surat keterangan / Pengaduan warga' }}"
                             class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 focus:border-desa-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-desa-green/20"
                         >
                         @error('keperluan')

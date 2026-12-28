@@ -4,26 +4,34 @@
 @section('meta_description', $post->ringkasan)
 
 @section('content')
-    <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
-            <a href="{{ route('home') }}" class="hover:text-desa-green">Beranda</a>
-            <span class="mx-2">/</span>
-            <a href="{{ route('berita.index') }}" class="hover:text-desa-green">Berita &amp; Kegiatan</a>
-            <span class="mx-2">/</span>
-            <span class="text-desa-green-dark">Detail</span>
-        </nav>
+    <x-page-header
+        badge="Publikasi Desa"
+        title="Berita & Kegiatan"
+        :subtitle="$post->tanggal->translatedFormat('l, d F Y')"
+    />
 
-        <header>
-            <time datetime="{{ $post->tanggal->toDateString() }}" class="inline-block rounded-full bg-desa-green-light px-3.5 py-1 text-xs font-bold text-desa-green-dark">
-                {{ $post->tanggal->translatedFormat('l, d F Y') }}
-            </time>
-            <h1 class="mt-4 text-2xl font-extrabold leading-tight text-desa-green-dark sm:text-4xl">
-                {{ $post->judul }}
-            </h1>
-            <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                {{ $post->ringkasan }}
-            </p>
-        </header>
+    <article class="relative z-10 mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8" style="margin-top: -44px; padding-top: 0;">
+        <div class="rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-sm sm:p-8">
+            <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
+                <a href="{{ route('home') }}" class="hover:text-desa-green">Beranda</a>
+                <span class="mx-2">/</span>
+                <a href="{{ route('berita.index') }}" class="hover:text-desa-green">Berita &amp; Kegiatan</a>
+                <span class="mx-2">/</span>
+                <span class="text-desa-green-dark">Detail</span>
+            </nav>
+
+            <header>
+                <time datetime="{{ $post->tanggal->toDateString() }}" class="inline-block rounded-full bg-desa-green-light px-3.5 py-1 text-xs font-bold text-desa-green-dark">
+                    {{ $post->tanggal->translatedFormat('l, d F Y') }}
+                </time>
+                <h1 class="mt-4 text-2xl font-extrabold leading-tight text-desa-green-dark sm:text-4xl">
+                    {{ $post->judul }}
+                </h1>
+                <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                    {{ $post->ringkasan }}
+                </p>
+            </header>
+        </div>
 
         @if($post->coverUrl())
             <figure class="mt-6 overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-sm">

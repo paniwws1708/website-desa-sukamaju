@@ -9,7 +9,7 @@
         :subtitle="'Informasi terbaru seputar program kerja, pelayanan, dan kegiatan masyarakat ' . ($setting->nama_desa ?? 'Desa') . '.'"
     />
 
-    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section class="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8" style="margin-top: -44px; padding-top: 0;">
         <form action="{{ route('berita.index') }}" method="GET" class="mb-8 flex flex-col gap-3 rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm sm:flex-row">
             <label for="berita-search" class="sr-only">Cari berita atau kegiatan</label>
             <input

@@ -9,7 +9,7 @@
         subtitle="Temukan produk lokal dan jasa unggulan warga desa serta hubungi pemilik usaha langsung melalui WhatsApp."
     />
 
-    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section class="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8" style="margin-top: -44px; padding-top: 0;">
         {{-- Pencarian & Filter Kategori --}}
         <div class="rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm sm:p-6">
             <form action="{{ route('umkm') }}" method="GET" class="grid gap-3 md:grid-cols-12">

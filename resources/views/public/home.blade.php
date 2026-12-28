@@ -4,76 +4,184 @@
 
 @section('content')
     {{-- Hero Banner + Pencarian UMKM --}}
-    <section class="relative overflow-hidden bg-desa-green-dark text-white">
-        @if($setting?->bannerUrl())
-            <img
-                src="{{ $setting->bannerUrl() }}"
-                alt="Banner {{ $setting->nama_desa }}"
-                class="absolute inset-0 h-full w-full object-cover"
-            >
-            <div class="absolute inset-0 bg-gradient-to-br from-desa-green-dark/90 via-desa-green/80 to-desa-blue-dark/85"></div>
-        @else
-            <div class="absolute inset-0 bg-gradient-to-br from-desa-green-dark via-desa-green to-desa-blue-dark"></div>
-        @endif
+    <style>
+        .hero-desa {
+            position: relative;
+            overflow: hidden;
+            margin-top: -79px;
+            padding-top: 79px;
+            color: #fff;
+            background:
+                linear-gradient(90deg, rgba(10, 60, 32, .90) 0%, rgba(20, 83, 45, .72) 42%, rgba(20, 83, 45, .22) 100%),
+                url('/images/hero-desa.jpg') center 60% / cover no-repeat;
+        }
+        .hero-desa-inner {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 20px 120px;
+        }
+        .hero-desa-content {
+            max-width: 720px;
+        }
+        .hero-desa-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(248, 200, 74, .18);
+            border: 1px solid rgba(248, 200, 74, .45);
+            color: #F8C84A;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            backdrop-filter: blur(4px);
+        }
+        .hero-desa-title {
+            margin: 16px 0 0;
+            font-size: 50px;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -.02em;
+            color: #fff;
+            text-shadow: 0 2px 14px rgba(10, 40, 22, .35);
+        }
+        .hero-desa-desc {
+            margin: 16px 0 0;
+            max-width: 560px;
+            font-size: 18px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, .94);
+            text-shadow: 0 1px 8px rgba(10, 40, 22, .25);
+        }
+        .hero-desa-btn-accent {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 14px;
+            background: #F5B82E;
+            color: #14532D;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(10, 40, 22, .22);
+            transition: filter .15s;
+        }
+        .hero-desa-btn-accent:hover {
+            filter: brightness(.95);
+        }
+        .hero-desa-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+            transition: background .15s;
+        }
+        .hero-desa-btn-outline:hover {
+            background: rgba(255, 255, 255, .22);
+        }
+        @media (max-width: 1099px) {
+            .hero-desa {
+                margin-top: -80px;
+                padding-top: 80px;
+            }
+        }
+        @media (max-width: 639px) {
+            .hero-desa-inner {
+                padding: 46px 20px 88px;
+            }
+            .hero-desa-title {
+                font-size: 34px;
+            }
+            .hero-desa-desc {
+                font-size: 16px;
+            }
+        }
+    </style>
 
-        <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-            <div class="max-w-3xl">
-                <span class="inline-flex items-center gap-2 rounded-full bg-desa-amber/20 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-desa-amber backdrop-blur-sm border border-desa-amber/30">
+    <section class="hero-desa">
+        <div class="hero-desa-inner">
+            <div class="hero-desa-content">
+                <span class="hero-desa-badge">
                     Portal Resmi Desa
                 </span>
-                <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+                <h1 class="hero-desa-title">
                     {{ $setting->nama_desa ?? 'Website Resmi Desa' }}
                 </h1>
-                <p class="mt-4 text-base leading-relaxed text-emerald-50 sm:text-lg">
-                    {{ $setting->tagline ?? 'Mewujudkan pelayanan warga yang cepat, transparan, dan mendukung kemajuan UMKM lokal.' }}
+                <p class="hero-desa-desc">
+                    {{ $setting->tagline ?? 'Mewujudkan pelayanan warga yang cepat, transparan, dan memperkenalkan potensi desa.' }}
                 </p>
 
-                {{-- Pencarian UMKM di Beranda --}}
-                <form action="{{ route('umkm') }}" method="GET" class="mt-8 rounded-2xl bg-white p-2.5 shadow-xl sm:p-3">
-                    <div class="flex flex-col gap-2.5 sm:flex-row">
-                        <div class="relative flex-1">
-                            <label for="hero-umkm-search" class="sr-only">Cari UMKM atau produk warga</label>
-                            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-                            </svg>
-                            <input
-                                id="hero-umkm-search"
-                                type="search"
-                                name="q"
-                                maxlength="100"
-                                placeholder="Cari produk atau usaha UMKM warga (mis. keripik, anyaman, batik)..."
-                                class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-800 placeholder-slate-400 focus:border-desa-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-desa-green/20"
-                            >
-                        </div>
-                        <button type="submit" class="btn-primary shrink-0 py-3 px-6">
-                            Cari UMKM
-                        </button>
-                    </div>
-                    @if($umkmCategories->isNotEmpty())
-                        <div class="mt-2.5 flex flex-wrap items-center gap-1.5 px-1">
-                            <span class="text-xs font-semibold text-slate-500">Kategori:</span>
-                            @foreach($umkmCategories->take(5) as $cat)
-                                <a
-                                    href="{{ route('umkm', ['kategori' => $cat]) }}"
-                                    class="rounded-full bg-desa-green-light px-3 py-1 text-xs font-semibold text-desa-green-dark hover:bg-desa-green hover:text-white transition"
+                @if(config('desa.fitur_umkm', false))
+                    {{-- Pencarian UMKM di Beranda --}}
+                    <form action="{{ route('umkm') }}" method="GET" class="mt-8 rounded-2xl bg-white p-2.5 shadow-xl sm:p-3">
+                        <div class="flex flex-col gap-2.5 sm:flex-row">
+                            <div class="relative flex-1">
+                                <label for="hero-umkm-search" class="sr-only">Cari UMKM atau produk warga</label>
+                                <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                                </svg>
+                                <input
+                                    id="hero-umkm-search"
+                                    type="search"
+                                    name="q"
+                                    maxlength="100"
+                                    placeholder="Cari produk atau usaha UMKM warga (mis. keripik, anyaman, batik)..."
+                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-800 placeholder-slate-400 focus:border-desa-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-desa-green/20"
                                 >
-                                    {{ $cat }}
-                                </a>
-                            @endforeach
+                            </div>
+                            <button type="submit" class="btn-primary shrink-0 py-3 px-6">
+                                Cari UMKM
+                            </button>
                         </div>
-                    @endif
-                </form>
+                        @if($umkmCategories->isNotEmpty())
+                            <div class="mt-2.5 flex flex-wrap items-center gap-1.5 px-1">
+                                <span class="text-xs font-semibold text-slate-500">Kategori:</span>
+                                @foreach($umkmCategories->take(5) as $cat)
+                                    <a
+                                        href="{{ route('umkm', ['kategori' => $cat]) }}"
+                                        class="rounded-full bg-desa-green-light px-3 py-1 text-xs font-semibold text-desa-green-dark hover:bg-desa-green hover:text-white transition"
+                                    >
+                                        {{ $cat }}
+                                    </a>
+                                @endforeach
+                            </div>
+                        @endif
+                    </form>
 
-                <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="{{ route('profil') }}" class="btn-accent">
-                        Profil Desa
-                    </a>
-                    @if($setting?->safeMapUrl())
-                        <a href="{{ route('lokasi') }}" class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition">
-                            Lokasi &amp; Peta Desa
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="{{ route('profil') }}" class="hero-desa-btn-accent">
+                            Profil Desa
                         </a>
-                    @endif
-                </div>
+                        @if($setting?->safeMapUrl())
+                            <a href="{{ route('lokasi') }}" class="hero-desa-btn-outline">
+                                Lokasi &amp; Peta Desa
+                            </a>
+                        @endif
+                    </div>
+                @else
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="{{ route('potensi') }}" class="hero-desa-btn-accent">
+                            Lihat Potensi Desa
+                        </a>
+                        <a href="{{ route('profil') }}" class="hero-desa-btn-outline">
+                            Profil Desa
+                        </a>
+                    </div>
+                @endif
             </div>
         </div>
     </section>
@@ -104,51 +212,234 @@
     @endif
 
     {{-- Sambutan Kepala Desa --}}
-    @if($setting?->sambutan_isi)
-        <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-            <div class="overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-sm">
-                <div class="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12">
-                    <div class="lg:col-span-4 flex flex-col items-center text-center">
+    @if(filled($setting?->sambutan_isi))
+        <style>
+            .sambutan-wrap {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 48px 20px;
+            }
+            .sambutan-card {
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                border-radius: 20px;
+                box-shadow: 0 8px 28px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .04);
+                padding: 36px;
+                display: grid;
+                grid-template-columns: 260px 1fr;
+                gap: 36px;
+                align-items: start;
+            }
+            .sambutan-photo-frame {
+                width: 260px;
+                aspect-ratio: 3 / 4;
+                border: 2px solid #1B7F47;
+                border-radius: 16px;
+                overflow: hidden;
+                background: #E8F5EC;
+                box-shadow: 0 6px 18px rgba(27, 127, 71, .12);
+            }
+            .sambutan-photo-frame img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center top;
+                display: block;
+            }
+            .sambutan-avatar {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #14532D;
+            }
+            .sambutan-label {
+                display: inline-flex;
+                align-items: center;
+                padding: 6px 14px;
+                border-radius: 999px;
+                background: #E8F5EC;
+                color: #1B7F47;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+            }
+            .sambutan-title {
+                margin: 14px 0 0;
+                font-size: 30px;
+                font-weight: 800;
+                line-height: 1.22;
+                letter-spacing: -.02em;
+                color: #14532D;
+            }
+            .sambutan-body {
+                margin-top: 16px;
+                font-size: 15.5px;
+                line-height: 1.75;
+                color: #334155;
+            }
+            .sambutan-body.is-clamped {
+                display: -webkit-box;
+                -webkit-line-clamp: 6;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .sambutan-toggle {
+                margin-top: 10px;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: none;
+                border: none;
+                padding: 0;
+                font-size: 14px;
+                font-weight: 700;
+                color: #1B7F47;
+                cursor: pointer;
+                transition: color .15s;
+            }
+            .sambutan-toggle:hover {
+                color: #14532D;
+                text-decoration: underline;
+            }
+            .sambutan-toggle[hidden] {
+                display: none;
+            }
+            .sambutan-sign {
+                margin-top: 22px;
+                padding-top: 16px;
+                position: relative;
+            }
+            .sambutan-sign::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 48px;
+                height: 3px;
+                border-radius: 999px;
+                background: #F5B82E;
+            }
+            .sambutan-name {
+                margin: 0;
+                font-size: 16px;
+                font-weight: 800;
+                color: #14532D;
+            }
+            .sambutan-role {
+                margin: 2px 0 0;
+                font-size: 13.5px;
+                font-weight: 600;
+                color: #0B3A6B;
+            }
+            @media (max-width: 899px) {
+                .sambutan-wrap {
+                    padding: 32px 16px;
+                }
+                .sambutan-card {
+                    grid-template-columns: 1fr;
+                    gap: 24px;
+                    padding: 24px 20px;
+                }
+                .sambutan-photo-col {
+                    display: flex;
+                    justify-content: center;
+                }
+                .sambutan-photo-frame {
+                    width: 180px;
+                }
+                .sambutan-title {
+                    font-size: 24px;
+                }
+            }
+        </style>
+
+        <section class="sambutan-wrap">
+            <div class="sambutan-card">
+                <div class="sambutan-photo-col">
+                    <div class="sambutan-photo-frame">
                         @if($setting->sambutanFotoUrl())
                             <img
                                 src="{{ $setting->sambutanFotoUrl() }}"
                                 alt="{{ $setting->sambutan_nama ?? 'Kepala Desa' }}"
                                 loading="lazy"
-                                class="h-56 w-56 rounded-2xl object-cover shadow-md ring-4 ring-desa-green-light"
                             >
                         @else
-                            <div class="flex h-56 w-56 items-center justify-center rounded-2xl bg-desa-green-light text-desa-green-dark">
-                                <svg class="h-20 w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <div class="sambutan-avatar" aria-hidden="true">
+                                <svg width="84" height="84" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                                 </svg>
                             </div>
                         @endif
-                        @if($setting->sambutan_nama)
-                            <h3 class="mt-4 text-base font-bold text-desa-green-dark">{{ $setting->sambutan_nama }}</h3>
-                        @endif
-                        @if($setting->sambutan_jabatan)
-                            <p class="text-xs font-semibold text-desa-blue">{{ $setting->sambutan_jabatan }}</p>
-                        @endif
                     </div>
+                </div>
 
-                    <div class="lg:col-span-8">
-                        <span class="section-badge">Sambutan</span>
-                        <h2 class="mt-3 text-2xl font-extrabold text-desa-green-dark sm:text-3xl">
-                            {{ $setting->sambutan_judul ?? 'Sambutan Kepala Desa' }}
-                        </h2>
-                        <div class="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 sm:text-base whitespace-pre-line">{{ $setting->sambutan_isi }}</div>
-                        <div class="mt-6 flex flex-wrap gap-3">
-                            <a href="{{ route('pemerintah') }}" class="btn-primary">
-                                Struktur Pemerintah Desa
-                            </a>
-                            <a href="{{ route('kontak') }}" class="inline-flex items-center justify-center rounded-xl border border-desa-blue/30 px-5 py-3 text-sm font-semibold text-desa-blue hover:bg-blue-50 transition">
-                                Hubungi Kantor Desa
-                            </a>
+                <div>
+                    <span class="sambutan-label">SAMBUTAN KEPALA DESA</span>
+                    <h2 class="sambutan-title">
+                        {{ $setting->sambutan_judul ?: 'Selamat Datang di Website Desa' }}
+                    </h2>
+
+                    <div id="sambutan-body" class="sambutan-body is-clamped">{!! nl2br(e($setting->sambutan_isi)) !!}</div>
+                    <button
+                        id="sambutan-toggle"
+                        type="button"
+                        class="sambutan-toggle"
+                        aria-expanded="false"
+                        aria-controls="sambutan-body"
+                        hidden
+                    >
+                        Baca selengkapnya
+                    </button>
+
+                    @if(filled($setting->sambutan_nama) || filled($setting->sambutan_jabatan))
+                        <div class="sambutan-sign">
+                            @if(filled($setting->sambutan_nama))
+                                <p class="sambutan-name">{{ $setting->sambutan_nama }}</p>
+                            @endif
+                            @if(filled($setting->sambutan_jabatan))
+                                <p class="sambutan-role">{{ $setting->sambutan_jabatan }}</p>
+                            @endif
                         </div>
-                    </div>
+                    @endif
                 </div>
             </div>
         </section>
+
+        <script>
+            (function () {
+                var body = document.getElementById('sambutan-body');
+                var btn = document.getElementById('sambutan-toggle');
+                if (!body || !btn) return;
+
+                var checkOverflow = function () {
+                    var expanded = btn.getAttribute('aria-expanded') === 'true';
+                    if (expanded) {
+                        btn.hidden = false;
+                        return;
+                    }
+                    btn.hidden = body.scrollHeight <= body.clientHeight + 2;
+                };
+
+                btn.addEventListener('click', function () {
+                    var expanded = btn.getAttribute('aria-expanded') === 'true';
+                    if (expanded) {
+                        body.classList.add('is-clamped');
+                        btn.setAttribute('aria-expanded', 'false');
+                        btn.textContent = 'Baca selengkapnya';
+                    } else {
+                        body.classList.remove('is-clamped');
+                        btn.setAttribute('aria-expanded', 'true');
+                        btn.textContent = 'Tutup';
+                    }
+                });
+
+                checkOverflow();
+                window.addEventListener('resize', checkOverflow);
+            })();
+        </script>
     @endif
 
     {{-- Potensi Desa Unggulan --}}
@@ -183,7 +474,7 @@
     @endif
 
     {{-- Direktori UMKM Pilihan --}}
-    @if($featuredUmkm->isNotEmpty())
+    @if(config('desa.fitur_umkm', false) && $featuredUmkm->isNotEmpty())
         <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>

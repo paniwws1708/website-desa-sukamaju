@@ -19,18 +19,24 @@ class PublicController extends Controller
     public function home(): View
     {
         $setting = Setting::current();
-        $umkmCategories = Umkm::query()
-            ->visible()
-            ->select('kategori')
-            ->distinct()
-            ->orderBy('kategori')
-            ->pluck('kategori');
+        $fiturUmkm = (bool) config('desa.fitur_umkm', false);
 
-        $featuredUmkm = Umkm::query()
-            ->visible()
-            ->latest('id')
-            ->take(4)
-            ->get();
+        $umkmCategories = $fiturUmkm
+            ? Umkm::query()
+                ->visible()
+                ->select('kategori')
+                ->distinct()
+                ->orderBy('kategori')
+                ->pluck('kategori')
+            : collect();
+
+        $featuredUmkm = $fiturUmkm
+            ? Umkm::query()
+                ->visible()
+                ->latest('id')
+                ->take(4)
+                ->get()
+            : collect();
 
         $potentials = Potential::query()
             ->latest('id')
@@ -71,8 +77,33 @@ class PublicController extends Controller
     {
         $setting = Setting::current();
         $officials = Official::query()->ordered()->get();
+        $namaDesa = $setting->nama_desa ?? 'Desa Sukamaju';
 
-        return view('public.pemerintah', compact('setting', 'officials'));
+        $byId = $officials->keyBy('id');
+        $childrenMap = $officials
+            ->filter(fn (Official $official): bool => $official->parent_id !== null && $byId->has($official->parent_id))
+            ->groupBy('parent_id');
+
+        $roots = $officials
+            ->filter(fn (Official $official): bool => $official->parent_id === null || ! $byId->has($official->parent_id))
+            ->values();
+
+        $hasHierarchy = $childrenMap->isNotEmpty();
+
+        $payloads = $officials
+            ->mapWithKeys(fn (Official $official): array => [
+                $official->id => $official->toPopupPayload($namaDesa),
+            ])
+            ->all();
+
+        return view('public.pemerintah', compact(
+            'setting',
+            'officials',
+            'roots',
+            'childrenMap',
+            'hasHierarchy',
+            'payloads'
+        ));
     }
 
     public function potensi(): View
@@ -83,8 +114,28 @@ class PublicController extends Controller
         return view('public.potensi', compact('setting', 'potentials'));
     }
 
+    public function potensiDetail(Potential $potential): View
+    {
+        $setting = Setting::current();
+        $galeriItems = $potential->galeriItems();
+        $relatedPotentials = Potential::query()
+            ->whereKeyNot($potential->getKey())
+            ->latest('id')
+            ->take(3)
+            ->get();
+
+        return view('public.potensi-detail', compact(
+            'setting',
+            'potential',
+            'galeriItems',
+            'relatedPotentials'
+        ));
+    }
+
     public function umkm(UmkmSearchRequest $request): View
     {
+        abort_unless((bool) config('desa.fitur_umkm', false), 404);
+
         $setting = Setting::current();
         $validated = $request->validated();
         $searchQuery = trim((string) ($validated['q'] ?? ''));
