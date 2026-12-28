@@ -12,7 +12,7 @@
             <ul class="list-disc space-y-1 pl-5 text-gray-600 dark:text-gray-300">
                 <li>Data awal yang bertanda <strong>[CONTOH]</strong> dapat langsung disunting atau diganti sesuai profil desa sebenarnya.</li>
                 <li>Foto yang diunggah dibatasi maksimal <strong>2 MB</strong> (JPG/PNG/WebP) dan otomatis dikompresi ke format WebP ringan.</li>
-                <li><strong>Administrator</strong> memiliki akses penuh termasuk Pengaturan Desa &amp; Manajemen Pengguna; <strong>Editor</strong> berfokus mengelola Berita, UMKM, Potensi, Galeri, serta pembaruan data Perangkat Desa.</li>
+                <li><strong>Administrator</strong> memiliki akses penuh termasuk Pengaturan Desa &amp; Manajemen Pengguna; <strong>Editor</strong> berfokus mengelola Berita, {{ config('desa.fitur_umkm', false) ? 'UMKM, ' : '' }}Potensi, Galeri, serta pembaruan data Perangkat Desa.</li>
             </ul>
         </div>
     </x-filament::section>

@@ -7,6 +7,7 @@ Route::get('/', [PublicController::class, 'home'])->name('home');
 Route::get('/profil', [PublicController::class, 'profil'])->name('profil');
 Route::get('/pemerintah-desa', [PublicController::class, 'pemerintah'])->name('pemerintah');
 Route::get('/potensi-desa', [PublicController::class, 'potensi'])->name('potensi');
+Route::get('/potensi/{potential:slug}', [PublicController::class, 'potensiDetail'])->name('potensi.show');
 Route::get('/umkm', [PublicController::class, 'umkm'])->name('umkm');
 Route::get('/berita', [PublicController::class, 'berita'])->name('berita.index');
 Route::get('/berita/{post:slug}', [PublicController::class, 'beritaDetail'])->name('berita.show');

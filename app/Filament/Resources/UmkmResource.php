@@ -27,6 +27,16 @@ class UmkmResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return (bool) config('desa.fitur_umkm', false);
+    }
+
+    public static function canAccess(): bool
+    {
+        return (bool) config('desa.fitur_umkm', false) && parent::canAccess();
+    }
+
     public static function form(Form $form): Form
     {
         return $form
