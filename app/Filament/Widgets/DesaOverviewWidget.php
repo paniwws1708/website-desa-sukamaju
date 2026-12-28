@@ -16,23 +16,28 @@ class DesaOverviewWidget extends BaseWidget
 
     protected function getStats(): array
     {
-        return [
-            Stat::make('UMKM Ditampilkan', Umkm::query()->visible()->count())
+        $stats = [];
+
+        if (config('desa.fitur_umkm', false)) {
+            $stats[] = Stat::make('UMKM Ditampilkan', Umkm::query()->visible()->count())
                 ->description('Dari total ' . Umkm::query()->count() . ' usaha terdaftar')
                 ->icon('heroicon-o-building-storefront')
-                ->color('primary'),
-            Stat::make('Berita Terbit', Post::query()->published()->count())
-                ->description('Dari total ' . Post::query()->count() . ' artikel')
-                ->icon('heroicon-o-newspaper')
-                ->color('info'),
-            Stat::make('Potensi Desa', Potential::query()->count())
-                ->description('Sektor unggulan desa')
-                ->icon('heroicon-o-sparkles')
-                ->color('success'),
-            Stat::make('Perangkat & Galeri', Official::query()->count() . ' / ' . Gallery::query()->count())
-                ->description('Perangkat desa & foto galeri')
-                ->icon('heroicon-o-users')
-                ->color('warning'),
-        ];
+                ->color('primary');
+        }
+
+        $stats[] = Stat::make('Berita Terbit', Post::query()->published()->count())
+            ->description('Dari total ' . Post::query()->count() . ' artikel')
+            ->icon('heroicon-o-newspaper')
+            ->color('info');
+        $stats[] = Stat::make('Potensi Desa', Potential::query()->count())
+            ->description('Sektor unggulan desa')
+            ->icon('heroicon-o-sparkles')
+            ->color('success');
+        $stats[] = Stat::make('Perangkat & Galeri', Official::query()->count() . ' / ' . Gallery::query()->count())
+            ->description('Perangkat desa & foto galeri')
+            ->icon('heroicon-o-users')
+            ->color('warning');
+
+        return $stats;
     }
 }

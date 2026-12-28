@@ -32,4 +32,81 @@
     .section-badge {
         @apply inline-flex items-center gap-1.5 rounded-full bg-desa-green-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-desa-green-dark;
     }
+
+    /* Kartu Potensi Desa */
+    .pot-card {
+        @apply relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm;
+        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .pot-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(20, 83, 45, .14);
+        border-color: rgba(27, 127, 71, .35);
+    }
+
+    .pot-card-media {
+        @apply overflow-hidden bg-desa-green-light;
+    }
+
+    .pot-card-img {
+        @apply h-56 w-full object-cover;
+        transition: transform .35s ease;
+    }
+
+    .pot-card:hover .pot-card-img {
+        transform: scale(1.04);
+    }
+
+    .pot-card-link {
+        @apply inline-flex items-center gap-1.5 text-sm font-bold text-desa-green hover:text-desa-green-dark;
+    }
+
+    .pot-card-link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+
+    .pot-card-arrow {
+        display: inline-block;
+        transition: transform .18s ease;
+    }
+
+    .pot-card:hover .pot-card-arrow {
+        transform: translateX(3px);
+    }
+
+    /* Animasi masuk halaman detail potensi */
+    .pot-detail-enter {
+        animation: potFadeUp .35s cubic-bezier(.2, .8, .2, 1) both;
+    }
+}
+
+@keyframes potFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pot-card,
+    .pot-card-img,
+    .pot-card-arrow,
+    .pot-detail-enter {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .pot-card:hover,
+    .pot-card:hover .pot-card-img,
+    .pot-card:hover .pot-card-arrow {
+        transform: none !important;
+    }
 }

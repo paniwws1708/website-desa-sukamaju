@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Widgets\DesaOverviewWidget;
 use App\Filament\Widgets\PanduanPengelolaWidget;
+use App\Models\Setting;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -20,7 +21,9 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Throwable;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -31,13 +34,27 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Panel Admin Desa')
+            ->brandName(fn (): string => $this->resolveBrandName())
             ->font('Plus Jakarta Sans')
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->colors([
-                'primary' => Color::hex('#1B7F47'),
-                'success' => Color::hex('#14532D'),
-                'info' => Color::hex('#1E6FB8'),
+                'primary' => [
+                    50 => '#E8F5EC',
+                    100 => '#CBEAD5',
+                    200 => '#9BD7AF',
+                    300 => '#68BE86',
+                    400 => '#39A15F',
+                    500 => '#1B7F47',
+                    600 => '#176B3C',
+                    700 => '#14532D',
+                    800 => '#104224',
+                    900 => '#0B301A',
+                    950 => '#061C0F',
+                ],
+                'gray' => Color::Slate,
+                'success' => Color::hex('#1B7F47'),
                 'warning' => Color::hex('#F5B82E'),
+                'info' => Color::hex('#0B3A6B'),
             ])
             ->navigationGroups([
                 NavigationGroup::make('Informasi Desa'),
@@ -75,5 +92,21 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ]);
+    }
+
+    private function resolveBrandName(): string
+    {
+        try {
+            if (Schema::hasTable('settings')) {
+                $namaDesa = Setting::current()?->nama_desa;
+                if (filled($namaDesa)) {
+                    return 'Panel Admin ' . $namaDesa;
+                }
+            }
+        } catch (Throwable) {
+            // Gunakan nama bawaan bila database belum siap
+        }
+
+        return 'Panel Admin Desa Sukamaju';
     }
 }

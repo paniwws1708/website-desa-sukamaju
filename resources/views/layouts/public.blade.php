@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', ($setting->nama_desa ?? 'Website Resmi Desa') . ' - Portal Informasi & UMKM')</title>
-    <meta name="description" content="@yield('meta_description', $setting->tagline ?? 'Portal resmi informasi desa, pelayanan masyarakat, potensi desa, dan direktori UMKM.')">
+    <title>@yield('title', ($setting->nama_desa ?? 'Website Resmi Desa') . (config('desa.fitur_umkm', false) ? ' - Portal Informasi & UMKM' : ' - Portal Informasi Desa'))</title>
+    <meta name="description" content="@yield('meta_description', $setting->tagline ?? (config('desa.fitur_umkm', false) ? 'Portal resmi informasi desa, pelayanan masyarakat, potensi desa, dan direktori UMKM.' : 'Portal resmi informasi desa, pelayanan masyarakat, dan potensi desa.'))">
     <meta name="theme-color" content="#1B7F47">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
                         {{ $setting->nama_desa ?? 'Website Resmi Desa' }}
                     </h2>
                     <p class="mt-2 text-sm leading-relaxed text-slate-300">
-                        {{ $setting->tagline ?? 'Portal informasi resmi desa, layanan masyarakat, dan etalase UMKM lokal.' }}
+                        {{ $setting->tagline ?? (config('desa.fitur_umkm', false) ? 'Portal informasi resmi desa, layanan masyarakat, dan etalase UMKM lokal.' : 'Portal informasi resmi desa, layanan masyarakat, dan potensi desa.') }}
                     </p>
                 </div>
 
@@ -41,7 +41,9 @@
                         <li><a href="{{ route('profil') }}" class="hover:text-white transition">Profil Desa</a></li>
                         <li><a href="{{ route('pemerintah') }}" class="hover:text-white transition">Pemerintah Desa</a></li>
                         <li><a href="{{ route('potensi') }}" class="hover:text-white transition">Potensi Desa</a></li>
-                        <li><a href="{{ route('umkm') }}" class="hover:text-white transition">Direktori UMKM</a></li>
+                        @if(config('desa.fitur_umkm', false))
+                            <li><a href="{{ route('umkm') }}" class="hover:text-white transition">Direktori UMKM</a></li>
+                        @endif
                         <li><a href="{{ route('berita.index') }}" class="hover:text-white transition">Berita &amp; Kegiatan</a></li>
                         <li><a href="{{ route('lokasi') }}" class="hover:text-white transition">Lokasi &amp; Peta</a></li>
                     </ul>

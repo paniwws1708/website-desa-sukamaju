@@ -27,6 +27,11 @@ class SettingResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    public static function canCreate(): bool
+    {
+        return (bool) auth()->user()?->isAdmin() && ! static::getModel()::query()->exists();
+    }
+
     public static function form(Form $form): Form
     {
         return $form

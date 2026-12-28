@@ -38,12 +38,52 @@ class PotentialResource extends Resource
                             ->required()
                             ->maxLength(200),
                         Forms\Components\Textarea::make('deskripsi')
-                            ->label('Deskripsi Potensi')
+                            ->label('Deskripsi Singkat')
                             ->required()
-                            ->rows(5)
-                            ->maxLength(3000),
+                            ->rows(4)
+                            ->maxLength(3000)
+                            ->helperText('Tampil sebagai ringkasan pada kartu di halaman Potensi Desa (dan sebagai isi bila Penjelasan Lengkap dikosongkan).'),
                         CompressedImageUpload::make('foto', 'potentials', 1200, 900)
-                            ->label('Foto Potensi Desa'),
+                            ->label('Foto Utama Potensi Desa'),
+                    ]),
+
+                Forms\Components\Section::make('Halaman Detail (Opsional)')
+                    ->description('Semua kolom di bawah ini boleh dikosongkan. Jika diisi, akan tampil pada halaman detail saat pengunjung mengklik "Lihat selengkapnya".')
+                    ->collapsible()
+                    ->schema([
+                        Forms\Components\RichEditor::make('isi_lengkap')
+                            ->label('Penjelasan Lengkap')
+                            ->toolbarButtons([
+                                'bold',
+                                'italic',
+                                'h2',
+                                'h3',
+                                'bulletList',
+                                'orderedList',
+                                'link',
+                                'undo',
+                                'redo',
+                            ])
+                            ->helperText('Gunakan heading, poin, atau paragraf agar mudah dibaca. Isi disaring otomatis agar aman.'),
+
+                        Forms\Components\Repeater::make('galeri')
+                            ->label('Foto Tambahan')
+                            ->schema([
+                                CompressedImageUpload::make('foto', 'potentials/galeri', 1400, 1050)
+                                    ->label('Foto')
+                                    ->required(),
+                                Forms\Components\TextInput::make('keterangan')
+                                    ->label('Keterangan Foto')
+                                    ->maxLength(150)
+                                    ->placeholder('Keterangan singkat foto (opsional)'),
+                            ])
+                            ->maxItems(8)
+                            ->reorderable()
+                            ->defaultItems(0)
+                            ->addActionLabel('Tambah Foto')
+                            ->itemLabel(fn (array $state): ?string => filled($state['keterangan'] ?? null) ? $state['keterangan'] : 'Foto Tambahan')
+                            ->helperText('Maksimal 8 foto. Gunakan foto ukuran wajar (maks 2 MB/foto), otomatis dikompres agar tetap ringan.')
+                            ->collapsible(),
                     ]),
             ]);
     }

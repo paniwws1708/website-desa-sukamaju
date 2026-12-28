@@ -9,7 +9,7 @@
         :subtitle="$setting->tagline ?? null"
     />
 
-    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12" style="margin-top: -44px; padding-top: 0;">
         {{-- Gambaran Umum --}}
         <section class="grid gap-8 lg:grid-cols-12 items-start">
             <div class="lg:col-span-7 rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-sm sm:p-8">
