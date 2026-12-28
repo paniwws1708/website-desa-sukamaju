@@ -73,3 +73,5 @@ Jalankan seluruh test suite PHPUnit:
 ```bash
 php -d extension=pdo_sqlite -d extension=sqlite3 artisan test
 ```
+
+Kontributor: amiliahesty
