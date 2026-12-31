@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Logo sementara desa">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B7F47"/>
+      <stop offset="100%" stop-color="#14532D"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B3A6B"/>
+      <stop offset="100%" stop-color="#1E6FB8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Perisai utama -->
+  <path d="M100 14 L170 42 C170 106 146 154 100 186 C54 154 30 106 30 42 Z"
+        fill="url(#shieldGrad)" stroke="#F5B82E" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Garis dalam lembut -->
+  <path d="M100 26 L158 49 C158 102 138 143 100 171 C62 143 42 102 42 49 Z"
+        fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+
+  <!-- Matahari aksen kuning -->
+  <circle cx="100" cy="70" r="16" fill="#F5B82E"/>
+
+  <!-- Lengkung bukit & daun hijau muda -->
+  <path d="M52 122 Q82 86 112 122 Q132 104 148 122 L148 134 L52 134 Z"
+        fill="#E8F5EC" opacity="0.92"/>
+
+  <!-- Lengkung air biru -->
+  <path d="M52 126 Q78 142 100 130 Q124 118 148 130 C138 149 121 163 100 173 C79 163 62 149 52 126 Z"
+        fill="url(#waveGrad)"/>
+
+  <!-- Daun padi kiri -->
+  <g fill="#F5B82E">
+    <path d="M88 108 C76 104 71 94 74 86 C83 89 89 98 88 108 Z"/>
+    <path d="M82 95 C72 89 70 79 75 72 C82 77 85 86 82 95 Z"/>
+  </g>
+  <!-- Daun padi kanan -->
+  <g fill="#F5B82E">
+    <path d="M112 108 C124 104 129 94 126 86 C117 89 111 98 112 108 Z"/>
+    <path d="M118 95 C128 89 130 79 125 72 C118 77 115 86 118 95 Z"/>
+  </g>
+</svg>

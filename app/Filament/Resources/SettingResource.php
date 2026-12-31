@@ -48,6 +48,17 @@ class SettingResource extends Resource
                             ->label('Tagline / Slogan Desa')
                             ->required()
                             ->maxLength(255),
+                        Forms\Components\FileUpload::make('logo_desa')
+                            ->label('Logo Desa')
+                            ->disk('public')
+                            ->directory('branding')
+                            ->visibility('public')
+                            ->acceptedFileTypes(['image/png', 'image/svg+xml', 'image/webp'])
+                            ->maxSize(2048)
+                            ->imagePreviewHeight('120')
+                            ->nullable()
+                            ->helperText('Gunakan PNG berlatar transparan atau SVG, minimal 500 piksel (maks. 2 MB).')
+                            ->columnSpanFull(),
                         Forms\Components\Textarea::make('alamat')
                             ->label('Alamat Kantor Desa')
                             ->required()
@@ -76,6 +87,31 @@ class SettingResource extends Resource
                             ->required()
                             ->maxLength(1000)
                             ->helperText('Harus diawali http:// atau https://'),
+                        Forms\Components\TextInput::make('peta_embed_url')
+                            ->label('URL Sematan Peta (Embed Google Maps)')
+                            ->url()
+                            ->nullable()
+                            ->maxLength(1000)
+                            ->startsWith(['https://www.google.com/maps/', 'https://maps.google.com/'])
+                            ->validationMessages([
+                                'starts_with' => 'URL sematan peta wajib diawali https://www.google.com/maps/ atau https://maps.google.com/',
+                            ])
+                            ->helperText('Tempel hanya isi src dari kode sematan Google Maps/My Maps (diawali https://www.google.com/maps/)')
+                            ->columnSpanFull(),
+                        Forms\Components\TextInput::make('facebook_url')
+                            ->label('URL Facebook')
+                            ->url()
+                            ->rules(['nullable', 'url:http,https'])
+                            ->nullable()
+                            ->maxLength(500)
+                            ->placeholder('https://facebook.com/...'),
+                        Forms\Components\TextInput::make('instagram_url')
+                            ->label('URL Instagram')
+                            ->url()
+                            ->rules(['nullable', 'url:http,https'])
+                            ->nullable()
+                            ->maxLength(500)
+                            ->placeholder('https://instagram.com/...'),
                         CompressedImageUpload::make('banner_foto', 'settings', 1600, 900)
                             ->label('Banner Foto Beranda')
                             ->columnSpanFull(),
@@ -116,10 +152,41 @@ class SettingResource extends Resource
                     ]),
 
                 Forms\Components\Section::make('Statistik / Angka Desa')
-                    ->description('Data ringkas yang tampil di halaman Beranda dan Profil.')
+                    ->description('Data kependudukan tampil di panel Statistik Desa pada Beranda. Total penduduk dihitung otomatis (Laki-laki + Perempuan).')
                     ->schema([
+                        Forms\Components\Grid::make(2)
+                            ->schema([
+                                Forms\Components\TextInput::make('jumlah_laki')
+                                    ->label('Jumlah Laki-laki')
+                                    ->numeric()
+                                    ->integer()
+                                    ->minValue(0)
+                                    ->nullable()
+                                    ->placeholder('Contoh: 4650'),
+                                Forms\Components\TextInput::make('jumlah_perempuan')
+                                    ->label('Jumlah Perempuan')
+                                    ->numeric()
+                                    ->integer()
+                                    ->minValue(0)
+                                    ->nullable()
+                                    ->placeholder('Contoh: 4688'),
+                                Forms\Components\TextInput::make('jumlah_kk')
+                                    ->label('Jumlah KK (Kepala Keluarga)')
+                                    ->numeric()
+                                    ->integer()
+                                    ->minValue(0)
+                                    ->nullable()
+                                    ->placeholder('Contoh: 2840'),
+                                Forms\Components\TextInput::make('jumlah_rt')
+                                    ->label('Jumlah RT')
+                                    ->numeric()
+                                    ->integer()
+                                    ->minValue(0)
+                                    ->nullable()
+                                    ->placeholder('Contoh: 24'),
+                            ]),
                         Forms\Components\Repeater::make('statistik')
-                            ->label('Daftar Statistik')
+                            ->label('Data Statistik Tambahan (Opsional)')
                             ->schema([
                                 Forms\Components\TextInput::make('label')
                                     ->label('Label Data')

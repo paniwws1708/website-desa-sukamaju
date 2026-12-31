@@ -186,8 +186,353 @@
         </div>
     </section>
 
-    {{-- Angka Desa --}}
-    @if(!empty($setting?->statistik))
+    {{-- Statistik Desa (Kependudukan) --}}
+    @if(config('desa.fitur_statistik', false) && $setting?->hasStatistikKependudukan())
+        @php
+            $laki = (int) ($setting->jumlah_laki ?? 0);
+            $perempuan = (int) ($setting->jumlah_perempuan ?? 0);
+            $totalPenduduk = $laki + $perempuan;
+            $persenLaki = $totalPenduduk > 0 ? round(($laki / $totalPenduduk) * 100, 1) : 0;
+            $persenPerempuan = $totalPenduduk > 0 ? round(100 - $persenLaki, 1) : 0;
+            $jumlahKk = $setting->jumlah_kk;
+            $jumlahRt = $setting->jumlah_rt;
+            $namaDesaStat = $setting->nama_desa ?? 'Desa Sukamaju';
+            $hasGrafikUmur = false;
+        @endphp
+
+        <style>
+            .stat-desa-wrap {
+                position: relative;
+                z-index: 10;
+                max-width: 1200px;
+                margin: -42px auto 0;
+                padding: 0 20px;
+            }
+            .stat-desa-panel {
+                border-radius: 24px;
+                padding: 40px 44px;
+                color: #fff;
+                background: linear-gradient(135deg, #14532D 0%, #1B7F47 100%);
+                box-shadow: 0 16px 40px rgba(20, 83, 45, .24);
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+                gap: 40px;
+                align-items: center;
+                overflow: hidden;
+                position: relative;
+            }
+            .stat-desa-panel::after {
+                content: '';
+                position: absolute;
+                right: -80px;
+                top: -80px;
+                width: 260px;
+                height: 260px;
+                border-radius: 999px;
+                background: radial-gradient(circle, rgba(245, 184, 46, .18) 0%, transparent 70%);
+                pointer-events: none;
+            }
+            .stat-desa-title {
+                margin: 0;
+                font-size: 26px;
+                font-weight: 800;
+                letter-spacing: -.02em;
+                color: #fff;
+            }
+            .stat-desa-sub {
+                margin: 6px 0 0;
+                font-size: 14.5px;
+                color: rgba(255, 255, 255, .82);
+            }
+            .stat-desa-total-label {
+                margin: 26px 0 0;
+                font-size: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: .08em;
+                color: #F5B82E;
+            }
+            .stat-desa-total {
+                margin: 6px 0 0;
+                font-size: 60px;
+                font-weight: 800;
+                line-height: 1.02;
+                letter-spacing: -.03em;
+                color: #fff;
+                font-variant-numeric: tabular-nums;
+            }
+            .stat-desa-unit {
+                font-size: 16px;
+                font-weight: 600;
+                color: rgba(255, 255, 255, .82);
+                margin-left: 6px;
+            }
+            .stat-desa-btn {
+                margin-top: 24px;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 12px 20px;
+                border-radius: 14px;
+                background: #F5B82E;
+                color: #14532D;
+                font-size: 14px;
+                font-weight: 800;
+                text-decoration: none;
+                transition: filter .15s ease;
+            }
+            .stat-desa-btn:hover {
+                filter: brightness(.95);
+            }
+            .stat-bar-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 10px;
+                font-size: 13px;
+                font-weight: 700;
+                color: rgba(255, 255, 255, .92);
+            }
+            .stat-bar-track {
+                width: 100%;
+                height: 20px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, .16);
+                overflow: hidden;
+                display: flex;
+            }
+            .stat-bar-seg {
+                height: 100%;
+                width: 0;
+                transition: width 1s cubic-bezier(.2, .8, .2, 1);
+            }
+            .stat-bar-seg--laki {
+                background: #38BDF8;
+            }
+            .stat-bar-seg--perempuan {
+                background: #F5B82E;
+            }
+            .stat-legend {
+                margin-top: 12px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .stat-legend-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 9px;
+                font-size: 13px;
+                color: rgba(255, 255, 255, .88);
+            }
+            .stat-dot {
+                width: 11px;
+                height: 11px;
+                border-radius: 999px;
+                margin-top: 4px;
+                flex-shrink: 0;
+            }
+            .stat-dot--laki { background: #38BDF8; }
+            .stat-dot--perempuan { background: #F5B82E; }
+            .stat-legend-num {
+                display: block;
+                font-size: 17px;
+                font-weight: 800;
+                color: #fff;
+                font-variant-numeric: tabular-nums;
+            }
+            .stat-mini-grid {
+                margin-top: 22px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .stat-mini-card {
+                border-radius: 16px;
+                padding: 16px 18px;
+                background: rgba(255, 255, 255, .12);
+                border: 1px solid rgba(255, 255, 255, .20);
+                backdrop-filter: blur(4px);
+            }
+            .stat-mini-label {
+                margin: 0;
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: .06em;
+                color: rgba(255, 255, 255, .82);
+            }
+            .stat-mini-val {
+                margin: 4px 0 0;
+                font-size: 28px;
+                font-weight: 800;
+                line-height: 1.15;
+                color: #fff;
+                font-variant-numeric: tabular-nums;
+            }
+            @media (max-width: 899px) {
+                .stat-desa-wrap {
+                    margin-top: -28px;
+                    padding: 0 16px;
+                }
+                .stat-desa-panel {
+                    grid-template-columns: 1fr;
+                    gap: 28px;
+                    padding: 28px 22px;
+                }
+                .stat-desa-total {
+                    font-size: 46px;
+                }
+                .stat-mini-val {
+                    font-size: 24px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .stat-bar-seg {
+                    transition: none !important;
+                }
+            }
+        </style>
+
+        <section id="statistik-desa" class="stat-desa-wrap">
+            <div class="stat-desa-panel">
+                <div style="position: relative; z-index: 1;">
+                    <h2 class="stat-desa-title">Statistik Desa</h2>
+                    <p class="stat-desa-sub">Data kependudukan {{ $namaDesaStat }}</p>
+
+                    @if($totalPenduduk > 0)
+                        <p class="stat-desa-total-label">Total Penduduk</p>
+                        <p class="stat-desa-total">
+                            <span class="js-stat-count" data-target="{{ $totalPenduduk }}">{{ number_format($totalPenduduk, 0, ',', '.') }}</span><span class="stat-desa-unit">Jiwa</span>
+                        </p>
+                    @endif
+
+                    @if($hasGrafikUmur)
+                        <a href="{{ route('profil') }}#grafik-umur" class="stat-desa-btn">
+                            Lihat statistik lengkap <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    @endif
+                </div>
+
+                <div style="position: relative; z-index: 1;">
+                    @if($totalPenduduk > 0)
+                        <div>
+                            <div class="stat-bar-head">
+                                <span>Perbandingan Jenis Kelamin</span>
+                                <span>{{ number_format($totalPenduduk, 0, ',', '.') }} jiwa</span>
+                            </div>
+                            <div class="stat-bar-track" role="img" aria-label="Laki-laki {{ number_format($persenLaki, 1, ',', '.') }} persen, Perempuan {{ number_format($persenPerempuan, 1, ',', '.') }} persen">
+                                <div class="stat-bar-seg stat-bar-seg--laki js-stat-bar" data-width="{{ $persenLaki }}"></div>
+                                <div class="stat-bar-seg stat-bar-seg--perempuan js-stat-bar" data-width="{{ $persenPerempuan }}"></div>
+                            </div>
+                            <div class="stat-legend">
+                                <div class="stat-legend-item">
+                                    <span class="stat-dot stat-dot--laki" aria-hidden="true"></span>
+                                    <span>
+                                        Laki-laki ({{ number_format($persenLaki, 1, ',', '.') }}%)
+                                        <span class="stat-legend-num js-stat-count" data-target="{{ $laki }}">{{ number_format($laki, 0, ',', '.') }}</span>
+                                    </span>
+                                </div>
+                                <div class="stat-legend-item">
+                                    <span class="stat-dot stat-dot--perempuan" aria-hidden="true"></span>
+                                    <span>
+                                        Perempuan ({{ number_format($persenPerempuan, 1, ',', '.') }}%)
+                                        <span class="stat-legend-num js-stat-count" data-target="{{ $perempuan }}">{{ number_format($perempuan, 0, ',', '.') }}</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+                    @if($jumlahKk !== null || $jumlahRt !== null)
+                        <div class="stat-mini-grid">
+                            @if($jumlahKk !== null)
+                                <div class="stat-mini-card">
+                                    <p class="stat-mini-label">Jumlah KK</p>
+                                    <p class="stat-mini-val js-stat-count" data-target="{{ (int) $jumlahKk }}">{{ number_format((int) $jumlahKk, 0, ',', '.') }}</p>
+                                </div>
+                            @endif
+                            @if($jumlahRt !== null)
+                                <div class="stat-mini-card">
+                                    <p class="stat-mini-label">Jumlah RT</p>
+                                    <p class="stat-mini-val js-stat-count" data-target="{{ (int) $jumlahRt }}">{{ number_format((int) $jumlahRt, 0, ',', '.') }}</p>
+                                </div>
+                            @endif
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </section>
+
+        <script>
+            (function () {
+                var section = document.getElementById('statistik-desa');
+                if (!section) return;
+
+                var bars = section.querySelectorAll('.js-stat-bar');
+                var counts = section.querySelectorAll('.js-stat-count');
+                var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var formatter = new Intl.NumberFormat('id-ID');
+
+                function setFinal() {
+                    bars.forEach(function (bar) {
+                        bar.style.width = (bar.getAttribute('data-width') || '0') + '%';
+                    });
+                    counts.forEach(function (el) {
+                        var target = parseInt(el.getAttribute('data-target') || '0', 10);
+                        el.textContent = formatter.format(target);
+                    });
+                }
+
+                function animate() {
+                    if (reduced) {
+                        setFinal();
+                        return;
+                    }
+
+                    bars.forEach(function (bar) {
+                        bar.style.width = (bar.getAttribute('data-width') || '0') + '%';
+                    });
+
+                    var duration = 1000;
+                    var start = performance.now();
+
+                    function step(now) {
+                        var progress = Math.min(1, (now - start) / duration);
+                        var eased = 1 - Math.pow(1 - progress, 3);
+                        counts.forEach(function (el) {
+                            var target = parseInt(el.getAttribute('data-target') || '0', 10);
+                            el.textContent = formatter.format(Math.round(target * eased));
+                        });
+                        if (progress < 1) {
+                            requestAnimationFrame(step);
+                        }
+                    }
+
+                    requestAnimationFrame(step);
+                }
+
+                if (!('IntersectionObserver' in window) || reduced) {
+                    setFinal();
+                    return;
+                }
+
+                var done = false;
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting && !done) {
+                            done = true;
+                            animate();
+                            io.disconnect();
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                io.observe(section);
+            })();
+        </script>
+    @elseif(config('desa.fitur_statistik', false) && !empty($setting?->statistik))
+        {{-- Angka Desa (Cadangan Repeater Lama) --}}
         <section class="relative z-10 mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
                 @foreach($setting->statistik as $stat)
@@ -229,6 +574,27 @@
                 grid-template-columns: 260px 1fr;
                 gap: 36px;
                 align-items: start;
+                transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+            }
+            .sambutan-card.is-popup-init {
+                opacity: 0;
+                transform: translateY(28px) scale(.94);
+                transition:
+                    opacity .6s cubic-bezier(.2, .8, .2, 1),
+                    transform .68s cubic-bezier(.16, 1.15, .3, 1),
+                    box-shadow .25s ease,
+                    border-color .25s ease;
+            }
+            .sambutan-card.is-popup-init.is-visible {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            .sambutan-card.is-visible:hover,
+            .sambutan-card:not(.is-popup-init):hover {
+                transform: translateY(-4px);
+                box-shadow: 0 16px 36px rgba(20, 83, 45, .14), 0 2px 6px rgba(15, 23, 42, .06);
+                border-color: rgba(27, 127, 71, .35);
+                transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
             }
             .sambutan-photo-frame {
                 width: 260px;
@@ -238,6 +604,18 @@
                 overflow: hidden;
                 background: #E8F5EC;
                 box-shadow: 0 6px 18px rgba(27, 127, 71, .12);
+                transition: transform .55s cubic-bezier(.16, 1.15, .3, 1) .08s, box-shadow .25s ease;
+            }
+            .sambutan-card.is-popup-init .sambutan-photo-frame {
+                opacity: 0;
+                transform: translateY(14px) scale(.92);
+                transition:
+                    opacity .55s cubic-bezier(.2, .8, .2, 1) .12s,
+                    transform .65s cubic-bezier(.16, 1.15, .3, 1) .12s;
+            }
+            .sambutan-card.is-popup-init.is-visible .sambutan-photo-frame {
+                opacity: 1;
+                transform: translateY(0) scale(1);
             }
             .sambutan-photo-frame img {
                 width: 100%;
@@ -245,6 +623,21 @@
                 object-fit: cover;
                 object-position: center top;
                 display: block;
+                transition: transform .35s ease;
+            }
+            .sambutan-card:hover .sambutan-photo-frame img {
+                transform: scale(1.03);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .sambutan-card,
+                .sambutan-card.is-popup-init,
+                .sambutan-card.is-popup-init .sambutan-photo-frame,
+                .sambutan-photo-frame,
+                .sambutan-photo-frame img {
+                    opacity: 1 !important;
+                    transform: none !important;
+                    transition: none !important;
+                }
             }
             .sambutan-avatar {
                 width: 100%;
@@ -357,7 +750,7 @@
         </style>
 
         <section class="sambutan-wrap">
-            <div class="sambutan-card">
+            <div id="sambutan-card" class="sambutan-card">
                 <div class="sambutan-photo-col">
                     <div class="sambutan-photo-frame">
                         @if($setting->sambutanFotoUrl())
@@ -438,6 +831,24 @@
 
                 checkOverflow();
                 window.addEventListener('resize', checkOverflow);
+
+                var card = document.getElementById('sambutan-card');
+                var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (card && !reduced && 'IntersectionObserver' in window) {
+                    card.classList.add('is-popup-init');
+                    var reveal = function () {
+                        card.classList.add('is-visible');
+                    };
+                    var io = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                reveal();
+                                io.disconnect();
+                            }
+                        });
+                    }, { threshold: 0.15 });
+                    io.observe(card);
+                }
             })();
         </script>
     @endif

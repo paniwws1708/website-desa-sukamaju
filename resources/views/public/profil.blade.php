@@ -32,7 +32,7 @@
             </div>
 
             {{-- Visi & Misi --}}
-            <div class="lg:col-span-5 space-y-6">
+            <div id="visi-misi" class="lg:col-span-5 space-y-6 scroll-mt-24">
                 <div class="rounded-3xl bg-gradient-to-br from-desa-green-dark to-desa-green p-6 text-white shadow-sm sm:p-8">
                     <span class="inline-block rounded-full bg-desa-amber px-3 py-1 text-xs font-bold text-desa-green-dark">Visi Desa</span>
                     <p class="mt-4 text-base font-semibold leading-relaxed sm:text-lg">
@@ -48,7 +48,7 @@
         </section>
 
         {{-- Statistik Desa --}}
-        @if(!empty($setting?->statistik))
+        @if(config('desa.fitur_statistik', false) && !empty($setting?->statistik))
             <section>
                 <div class="mb-6">
                     <span class="section-badge">Data Wilayah</span>

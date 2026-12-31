@@ -10,6 +10,7 @@ use App\Models\Post;
 use App\Models\Potential;
 use App\Models\Setting;
 use App\Models\Umkm;
+use App\Models\Wilayah;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -71,6 +72,22 @@ class PublicController extends Controller
         $galleries = Gallery::query()->latest('id')->get();
 
         return view('public.profil', compact('setting', 'galleries'));
+    }
+
+    public function wilayah(): View
+    {
+        $setting = Setting::current();
+        $wilayahs = Wilayah::query()->ordered()->get();
+
+        $totals = [
+            'laki_laki' => (int) $wilayahs->sum('laki_laki'),
+            'perempuan' => (int) $wilayahs->sum('perempuan'),
+            'total' => (int) $wilayahs->sum(fn (Wilayah $w): int => $w->total),
+            'jumlah_kk' => (int) $wilayahs->sum('jumlah_kk'),
+            'jumlah_kk_miskin' => (int) $wilayahs->sum('jumlah_kk_miskin'),
+        ];
+
+        return view('public.wilayah', compact('setting', 'wilayahs', 'totals'));
     }
 
     public function pemerintah(): View
